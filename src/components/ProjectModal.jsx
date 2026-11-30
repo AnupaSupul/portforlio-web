@@ -1,15 +1,42 @@
 import React, { useState, useEffect } from 'react';
-import { X, Activity, Shield, CheckCircle2, Cpu, Layers, Github, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Activity, Shield, CheckCircle2, Cpu, Layers, Github, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const modalSlideVariants = {
+  enter: (direction) => ({
+    x: direction > 0 ? 60 : -60,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction) => ({
+    x: direction > 0 ? -60 : 60,
+    opacity: 0,
+  }),
+};
 
 const ProjectModal = ({ project, onClose }) => {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [slideDir, setSlideDir] = useState(1);
+
+  // Lock body scroll & close on Escape
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [onClose]);
 
   // Auto-play for gallery if multiple slides
   useEffect(() => {
     if (!project?.details?.gallery || project.details.gallery.length <= 1) return;
     const interval = setInterval(() => {
+      setSlideDir(1);
       setActiveSlide(prev => (prev + 1) % project.details.gallery.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(interval);
   }, [project]);
 
@@ -17,91 +44,143 @@ const ProjectModal = ({ project, onClose }) => {
 
   const { details } = project;
   const githubUrl = project.github || 'https://github.com/AnupaSupul';
+  const gallery = details?.gallery || [];
+
+  const goPrev = () => {
+    setSlideDir(-1);
+    setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length);
+  };
+
+  const goNext = () => {
+    setSlideDir(1);
+    setActiveSlide((prev) => (prev + 1) % gallery.length);
+  };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6">
       {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-slate-950/85 backdrop-blur-md animate-fade-in"
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        className="absolute inset-0 bg-slate-950/85 backdrop-blur-md"
         onClick={onClose}
       />
 
       {/* Modal Content */}
-      <div className="relative w-full max-w-5xl max-h-[92vh] bg-slate-900 border border-white/15 rounded-3xl overflow-hidden flex flex-col shadow-2xl animate-fade-in-up z-10">
-        
+      <motion.div
+        initial={{ opacity: 0, y: 28, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 20, scale: 0.96 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+        className="relative w-full max-w-5xl max-h-[92vh] bg-slate-900 border border-white/15 rounded-3xl overflow-hidden flex flex-col shadow-2xl z-10"
+      >
+
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-slate-900/90 backdrop-blur-md z-20">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-brand-orange uppercase tracking-wider mb-1">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-slate-900/95 backdrop-blur-md z-20">
+          <div className="min-w-0 pr-3">
+            <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono text-brand-orange uppercase tracking-wider mb-1">
               <span>FEATURED SPECIFICATION</span>
               <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
             </div>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+            <h2 className="font-display font-bold text-xl sm:text-3xl text-white tracking-tight truncate">
               {project.title}
             </h2>
           </div>
-          <button
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.9, rotate: 90 }}
             onClick={onClose}
-            className="w-10 h-10 rounded-full bg-white/5 hover:bg-brand-orange text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 hover:bg-brand-orange text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0"
+            aria-label="Close modal"
           >
             <X size={20} />
-          </button>
+          </motion.button>
         </div>
 
         {/* Scrollable Body */}
         <div className="overflow-y-auto flex-1 custom-scrollbar">
-          {/* Gallery Section */}
-          {details?.gallery && details.gallery.length > 0 && (
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-black group overflow-hidden">
-              {details.gallery.map((slide, idx) => (
-                <div
-                  key={idx}
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    idx === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                  }`}
+          {/* Interactive Draggable Gallery Section */}
+          {gallery.length > 0 && (
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-black group overflow-hidden touch-pan-y">
+              <AnimatePresence initial={false} custom={slideDir} mode="popLayout">
+                <motion.div
+                  key={activeSlide}
+                  custom={slideDir}
+                  variants={modalSlideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{
+                    x: { type: 'spring', stiffness: 300, damping: 30 },
+                    opacity: { duration: 0.25 },
+                  }}
+                  drag={gallery.length > 1 ? 'x' : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.2}
+                  onDragEnd={(_, info) => {
+                    if (gallery.length <= 1) return;
+                    if (info.offset.x < -40 || info.velocity.x < -250) goNext();
+                    else if (info.offset.x > 40 || info.velocity.x > 250) goPrev();
+                  }}
+                  className="absolute inset-0 w-full h-full"
                 >
                   <img
-                    src={slide.url}
-                    alt={slide.caption}
+                    src={gallery[activeSlide].url}
+                    alt={gallery[activeSlide].caption}
+                    draggable={false}
                     className="w-full h-full object-cover opacity-90"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-                  <div className="absolute bottom-0 left-0 w-full p-6 sm:p-8">
-                    <p className="text-white text-base sm:text-lg font-sans font-medium drop-shadow-md">
-                      {slide.caption}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-0 left-0 w-full p-4 sm:p-8 pointer-events-none">
+                    <p className="text-white text-sm sm:text-lg font-sans font-medium drop-shadow-md">
+                      {gallery[activeSlide].caption}
                     </p>
                   </div>
-                </div>
-              ))}
+                </motion.div>
+              </AnimatePresence>
 
               {/* Prev / Next controls */}
-              {details.gallery.length > 1 && (
+              {gallery.length > 1 && (
                 <>
-                  <button
-                    onClick={() => setActiveSlide((prev) => (prev - 1 + details.gallery.length) % details.gallery.length)}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-brand-orange text-white flex items-center justify-center transition-colors opacity-0 group-hover:opacity-100"
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.88 }}
+                    onClick={goPrev}
+                    className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-brand-orange text-white flex items-center justify-center transition-all sm:opacity-0 sm:group-hover:opacity-100 z-20"
+                    aria-label="Previous slide"
                   >
                     <ChevronLeft size={20} />
-                  </button>
-                  <button
-                    onClick={() => setActiveSlide((prev) => (prev + 1) % details.gallery.length)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-brand-orange text-white flex items-center justify-center transition-colors opacity-0 group-hover:opacity-100"
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.88 }}
+                    onClick={goNext}
+                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-brand-orange text-white flex items-center justify-center transition-all sm:opacity-0 sm:group-hover:opacity-100 z-20"
+                    aria-label="Next slide"
                   >
                     <ChevronRight size={20} />
-                  </button>
+                  </motion.button>
                 </>
               )}
 
               {/* Dots */}
-              {details.gallery.length > 1 && (
-                <div className="absolute bottom-6 right-6 flex gap-2 z-10">
-                  {details.gallery.map((_, idx) => (
+              {gallery.length > 1 && (
+                <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 flex gap-2 z-20">
+                  {gallery.map((_, idx) => (
                     <button
                       key={idx}
-                      onClick={() => setActiveSlide(idx)}
+                      type="button"
+                      onClick={() => {
+                        setSlideDir(idx > activeSlide ? 1 : -1);
+                        setActiveSlide(idx);
+                      }}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         idx === activeSlide ? 'bg-brand-orange w-6' : 'bg-white/40 w-2'
                       }`}
+                      aria-label={`Slide ${idx + 1}`}
                     />
                   ))}
                 </div>
@@ -110,7 +189,7 @@ const ProjectModal = ({ project, onClose }) => {
           )}
 
           {details ? (
-            <div className="p-6 sm:p-10 grid md:grid-cols-3 gap-8 sm:gap-10">
+            <div className="p-5 sm:p-10 grid md:grid-cols-3 gap-7 sm:gap-10">
               {/* Main Content (Left 2/3) */}
               <div className="md:col-span-2 space-y-8">
 
@@ -120,7 +199,7 @@ const ProjectModal = ({ project, onClose }) => {
                     <Activity size={20} className="text-brand-orange" />
                     <span>Executive Overview</span>
                   </h3>
-                  <p className="font-sans text-slate-300 leading-relaxed text-base sm:text-lg font-light">
+                  <p className="font-sans text-slate-300 leading-relaxed text-sm sm:text-lg font-light">
                     {details.overview}
                   </p>
                 </section>
@@ -163,7 +242,7 @@ const ProjectModal = ({ project, onClose }) => {
                 {/* Outcome */}
                 <section className="border-t border-white/10 pt-6">
                   <h3 className="font-display font-bold text-lg text-white mb-2">
-                    Measured Impact & Outcome
+                    Measured Impact &amp; Outcome
                   </h3>
                   <p className="font-sans text-slate-300 italic text-sm leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10">
                     "{details.outcome}"
@@ -188,7 +267,7 @@ const ProjectModal = ({ project, onClose }) => {
                       <div className="text-white font-sans text-sm font-semibold">{details.techStack.backend}</div>
                     </div>
                     <div>
-                      <div className="text-xs text-slate-400 font-mono mb-1">Persistence & Vector</div>
+                      <div className="text-xs text-slate-400 font-mono mb-1">Persistence &amp; Vector</div>
                       <div className="text-white font-sans text-sm font-semibold">{details.techStack.database}</div>
                     </div>
                   </div>
@@ -205,15 +284,17 @@ const ProjectModal = ({ project, onClose }) => {
                 </div>
 
                 {/* Actions */}
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-6 bg-brand-orange hover:bg-orange-600 text-white font-sans font-bold text-sm rounded-xl transition-all shadow-lg shadow-brand-orange/20 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 bg-brand-orange hover:bg-orange-600 text-white font-sans font-bold text-sm rounded-xl transition-colors shadow-lg shadow-brand-orange/20 flex items-center justify-center gap-2"
                 >
                   <Github size={18} />
                   <span>View Source on GitHub</span>
-                </a>
+                </motion.a>
               </div>
             </div>
           ) : (
@@ -222,7 +303,7 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
