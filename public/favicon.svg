@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6A00" />
+      <stop offset="55%" stop-color="#FF5500" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+    <linearGradient id="strokeGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFAA66" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#240B02" stop-opacity="0.4" />
+    </linearGradient>
+    <filter id="letterShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#240B02" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Rounded monogram badge matching Anupa Supul navbar mark -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="url(#strokeGrad)" stroke-width="2" />
+
+  <!-- Subtle top inner shine -->
+  <rect x="4" y="4" width="56" height="26" rx="12" fill="#FFFFFF" fill-opacity="0.08" />
+
+  <!-- Architectural Italic-Bold Geometric 'A' Monogram -->
+  <path
+    d="M34.2 14H27.8L16.5 50H24.6L26.7 42.6H37.8L39.9 50H48L34.2 14ZM28.6 35.8L31.4 25.4C31.7 24.1 32.0 22.8 32.2 21.6C32.4 22.8 32.7 24.1 33.1 25.4L36.0 35.8H28.6Z"
+    fill="#FFFFFF"
+    filter="url(#letterShadow)"
+  />
+
+  <!-- Accent dot / spark in bottom-right corner inside badge -->
+  <circle cx="51" cy="50" r="2.5" fill="#240B02" fill-opacity="0.25" />
+</svg>
+

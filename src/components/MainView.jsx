@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import SplitHero from './hero/SplitHero';
 import AboutSection from './sections/AboutSection';
 import TechStackSection from './sections/TechStackSection';
@@ -10,13 +11,17 @@ import CertificationsSection from './sections/CertificationsSection';
 import ContactSection from './sections/ContactSection';
 import ProjectModal from './ProjectModal';
 
-const MainView = ({ scrollTo, navigateToResearch, onOpenMobileMenu }) => {
+const MainView = ({ scrollTo, navigateToResearch, activeSection, onOpenMobileMenu }) => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <div className="relative w-full bg-[#FAF8F5] overflow-hidden">
-      {/* 00 / Split-Screen Hero (UNTOUCHED) */}
-      <SplitHero scrollTo={scrollTo} onOpenMobileMenu={onOpenMobileMenu} />
+    <div className="relative w-full bg-[#FAF8F5] overflow-x-clip">
+      {/* 00 / Split-Screen Hero (Approved layout preserved, nav layering & desktop menu fixed) */}
+      <SplitHero
+        scrollTo={scrollTo}
+        activeSection={activeSection}
+        onOpenMobileMenu={onOpenMobileMenu}
+      />
 
       {/* 01 / About Section (Beyond the Syntax — Interactive Architecture Canvas) */}
       <AboutSection scrollTo={scrollTo} />
@@ -42,13 +47,16 @@ const MainView = ({ scrollTo, navigateToResearch, onOpenMobileMenu }) => {
       {/* 08 / Contact Section & Minimal Brand Footer (UNTOUCHED) */}
       <ContactSection scrollTo={scrollTo} />
 
-      {/* Expanded Project Case Study Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
+      {/* Expanded Project Case Study Modal with AnimatePresence exit choreography */}
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            key={selectedProject.id}
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };
