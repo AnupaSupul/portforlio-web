@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { experienceData } from '../../data/experienceData';
 import TiltCard from '../common/TiltCard';
 import MagneticButton from '../common/MagneticButton';
-import { RevealText, RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
+import { RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
 
 const CertificationsSection = () => {
   const [activeCertModal, setActiveCertModal] = useState(null);
@@ -30,8 +30,8 @@ const CertificationsSection = () => {
             </div>
           </RevealBlock>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-            <RevealText>AWS Cloud</RevealText>
-            <RevealText delay={0.1} className="text-brand-orange">Certifications</RevealText>
+            AWS Cloud <br />
+            <span className="text-brand-orange">Certifications</span>
           </h2>
           <RevealBlock delay={0.14}>
             <p className="text-sm sm:text-lg text-slate-700 font-sans mt-3 sm:mt-4 font-normal leading-relaxed">

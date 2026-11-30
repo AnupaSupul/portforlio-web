@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Briefcase, Award, Users, ChevronRight, Calendar } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
-import { RevealText, RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
+import { RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
 
 const ExperienceSection = () => {
   const timelineRef = useRef(null);
@@ -37,8 +37,8 @@ const ExperienceSection = () => {
             </div>
           </RevealBlock>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-            <RevealText>Engineering Experience &amp;</RevealText>
-            <RevealText delay={0.1} className="text-brand-orange">Leadership Track</RevealText>
+            Engineering Experience & <br />
+            <span className="text-brand-orange">Leadership Track</span>
           </h2>
           <RevealBlock delay={0.14}>
             <p className="text-sm sm:text-lg text-slate-700 font-sans mt-3 sm:mt-4 font-normal leading-relaxed">
@@ -108,8 +108,8 @@ const ExperienceSection = () => {
                     ].map((item, idx) => (
                       <motion.div
                         key={idx}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 6 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.1 }}
                         transition={{ delay: 0.04 * idx, duration: 0.35 }}
                         className="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-slate-700 font-sans"

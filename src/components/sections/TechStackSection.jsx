@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Server, Database, Cpu, Cloud, Code, CheckCircle2, Sparkles, Activity, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
-import { RevealText, RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
+import { RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
 
 const TECH_LAYERS = [
   {
@@ -110,8 +110,8 @@ const TechStackSection = () => {
               </div>
             </RevealBlock>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-              <RevealText>Technical</RevealText>
-              <RevealText delay={0.1} className="text-brand-orange">Expertise</RevealText>
+              Technical <br />
+              <span className="text-brand-orange">Expertise</span>
             </h2>
           </div>
 
@@ -268,8 +268,8 @@ const TechStackSection = () => {
                               {layer.technologies.map((tech, tIdx) => (
                                 <motion.div
                                   key={tech.name}
-                                  initial={{ opacity: 0, x: -10 }}
-                                  animate={{ opacity: 1, x: 0 }}
+                                  initial={{ opacity: 0, y: 8 }}
+                                  animate={{ opacity: 1, y: 0 }}
                                   transition={{ delay: 0.04 * tIdx, duration: 0.25 }}
                                   className="bg-[#2E1106]/95 rounded-xl p-2 sm:p-2.5 border border-orange-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 shadow-sm w-full box-border"
                                 >
@@ -367,8 +367,8 @@ const TechStackSection = () => {
                       {activeLayer.technologies.map((tech, idx) => (
                         <motion.div
                           key={tech.name}
-                          initial={{ opacity: 0, x: -12 }}
-                          animate={{ opacity: 1, x: 0 }}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: idx * 0.04, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                           whileHover={{ x: 4 }}
                           className="bg-[#2E1106]/90 backdrop-blur-sm rounded-2xl p-3.5 border border-orange-500/40 hover:border-brand-orange hover:bg-[#3B1508] transition-colors flex items-center justify-between gap-3 shadow-sm"

@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { GraduationCap, Briefcase, Check, Code, Cpu, Database, Cloud, Terminal, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
-import { RevealText, RevealBlock, SpotlightCard, FlowBeamBadge } from '../common/MotionPrimitives';
+import { RevealBlock, SpotlightCard, FlowBeamBadge } from '../common/MotionPrimitives';
 
 const AboutSection = () => {
   const [activeDimension, setActiveDimension] = useState('builder'); // 'builder' | 'researcher'
@@ -38,8 +38,8 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-end mb-10 sm:mb-14">
           <div className="lg:col-span-7">
             <h2 className="text-3xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.04] font-sans">
-              <RevealText>Beyond</RevealText>
-              <RevealText delay={0.12} className="text-brand-orange">the Syntax</RevealText>
+              Beyond <br />
+              <span className="text-brand-orange">the Syntax</span>
             </h2>
           </div>
           <RevealBlock delay={0.18} y={18} className="lg:col-span-5">

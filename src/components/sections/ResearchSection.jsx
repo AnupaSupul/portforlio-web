@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink, Activity, Database, CheckCircle2, Scan } from
 import { motion, useInView, animate } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
 import MagneticButton from '../common/MagneticButton';
-import { RevealText, RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
+import { RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
 
 const checkReducedMotion = () => {
   if (typeof window === 'undefined') return false;
@@ -57,8 +57,8 @@ const ResearchSection = ({ navigateToResearch }) => {
               </div>
             </RevealBlock>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-              <RevealText>Rice Leaf</RevealText>
-              <RevealText delay={0.1} className="text-brand-orange">Disease Detection</RevealText>
+              Rice Leaf <br />
+              <span className="text-brand-orange">Disease Detection</span>
             </h2>
           </div>
 

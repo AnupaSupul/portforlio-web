@@ -2,7 +2,7 @@ import React from 'react';
 import { GraduationCap, Bookmark, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
-import { RevealText, RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
+import { RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
 
 const EducationSection = () => {
   return (
@@ -22,12 +22,10 @@ const EducationSection = () => {
                 06 / EDUCATION
               </span>
             </div>
-          </RevealBlock>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-            <RevealText>Academic Foundation &amp;</RevealText>
-            <RevealText delay={0.1} className="text-brand-orange">Scientific Rigor</RevealText>
-          </h2>
-          <RevealBlock delay={0.14}>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
+              Academic Foundation & <br />
+              <span className="text-brand-orange">Scientific Rigor</span>
+            </h2>
             <p className="text-sm sm:text-lg text-slate-700 font-sans mt-3 sm:mt-4 font-normal leading-relaxed">
               Theoretical computer science foundations and physical science mathematics forming the analytical core of my engineering approach.
             </p>
@@ -38,7 +36,7 @@ const EducationSection = () => {
         <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
 
           {/* CARD 1: University of Ruhuna (Col span 7) */}
-          <RevealBlock delay={0.06} y={24} className="lg:col-span-7">
+          <RevealBlock delay={0.06} y={24} className="lg:col-span-7 min-w-0">
             <TiltCard maxTilt={4} className="h-full">
               <SpotlightCard className="bg-[#FAF8F5] rounded-3xl p-4 sm:p-12 border-2 border-orange-200 hover:border-brand-orange shadow-md hover:shadow-xl transition-colors duration-300 flex flex-col justify-between relative overflow-hidden h-full">
                 <div className="border-beam-glow" />
@@ -90,8 +88,8 @@ const EducationSection = () => {
                     ].map((pill, idx) => (
                       <motion.div
                         key={idx}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 6 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.1 }}
                         transition={{ delay: 0.04 * idx, duration: 0.35 }}
                         className="flex items-center gap-2.5 text-xs text-slate-700 font-sans"
@@ -112,7 +110,7 @@ const EducationSection = () => {
           </RevealBlock>
 
           {/* CARD 2: St. Thomas' Boys' College Matara (Col span 5) */}
-          <RevealBlock delay={0.14} y={24} className="lg:col-span-5">
+          <RevealBlock delay={0.14} y={24} className="lg:col-span-5 min-w-0">
             <TiltCard maxTilt={4} className="h-full">
               <SpotlightCard className="bg-[#FAF8F5] rounded-3xl p-4 sm:p-10 border-2 border-orange-200 hover:border-brand-orange shadow-md hover:shadow-xl transition-colors duration-300 flex flex-col justify-between relative overflow-hidden h-full">
                 <div className="border-beam-glow" />
