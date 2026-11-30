@@ -1,41 +1,12 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { GraduationCap, Bookmark, CheckCircle2 } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
-
-gsap.registerPlugin(ScrollTrigger);
+import { RevealText, RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
 
 const EducationSection = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.edu-card-stagger',
-        { opacity: 0, y: 35 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section id="education" ref={sectionRef} className="py-20 lg:py-36 bg-[#FFFFFF] text-slate-900 relative overflow-hidden border-t-2 border-orange-200">
+    <section id="education" className="py-20 lg:py-36 bg-[#FFFFFF] text-slate-900 relative overflow-x-clip border-t-2 border-orange-200">
       {/* Radiant ambient orange lighting */}
       <div className="absolute top-1/2 right-10 w-[700px] h-[500px] bg-brand-orange/10 rounded-full blur-[180px] pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(#fed7aa_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
@@ -44,33 +15,37 @@ const EducationSection = () => {
 
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-2 h-6 bg-brand-orange rounded-full" />
-            <span className="text-xs font-mono font-bold tracking-widest text-brand-orange uppercase">
-              06 / EDUCATION
-            </span>
-          </div>
+          <RevealBlock y={12} duration={0.45}>
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-6 bg-brand-orange rounded-full" />
+              <span className="text-xs font-mono font-bold tracking-widest text-brand-orange uppercase">
+                06 / EDUCATION
+              </span>
+            </div>
+          </RevealBlock>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-            Academic Foundation & <br />
-            <span className="text-brand-orange">Scientific Rigor</span>
+            <RevealText>Academic Foundation &amp;</RevealText>
+            <RevealText delay={0.1} className="text-brand-orange">Scientific Rigor</RevealText>
           </h2>
-          <p className="text-sm sm:text-lg text-slate-700 font-sans mt-3 sm:mt-4 font-normal leading-relaxed">
-            Theoretical computer science foundations and physical science mathematics forming the analytical core of my engineering approach.
-          </p>
+          <RevealBlock delay={0.14}>
+            <p className="text-sm sm:text-lg text-slate-700 font-sans mt-3 sm:mt-4 font-normal leading-relaxed">
+              Theoretical computer science foundations and physical science mathematics forming the analytical core of my engineering approach.
+            </p>
+          </RevealBlock>
         </div>
 
         {/* 2-Column Academic Composition */}
         <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
 
           {/* CARD 1: University of Ruhuna (Col span 7) */}
-          <div className="lg:col-span-7 edu-card-stagger">
+          <RevealBlock delay={0.06} y={24} className="lg:col-span-7">
             <TiltCard maxTilt={4} className="h-full">
-              <div className="bg-[#FAF8F5] rounded-3xl p-4 sm:p-12 border-2 border-orange-200 hover:border-brand-orange shadow-md hover:shadow-xl transition-all duration-300 card-hover-lift flex flex-col justify-between relative overflow-hidden group h-full">
+              <SpotlightCard className="bg-[#FAF8F5] rounded-3xl p-4 sm:p-12 border-2 border-orange-200 hover:border-brand-orange shadow-md hover:shadow-xl transition-colors duration-300 flex flex-col justify-between relative overflow-hidden h-full">
                 <div className="border-beam-glow" />
                 {/* Ambient orange glow */}
                 <div className="absolute top-0 right-0 w-80 h-80 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none" />
 
-                <div>
+                <div className="relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                     <span className="px-3.5 py-1 rounded-full bg-brand-orange text-white text-[10px] sm:text-xs font-mono font-bold uppercase shadow-sm shadow-brand-orange/30">
                       Undergraduate Degree
@@ -113,28 +88,35 @@ const EducationSection = () => {
                       'Machine Learning, Computer Vision & Deep Learning Research',
                       'Computer Networks, Cloud Infrastructure & Operating Systems'
                     ].map((pill, idx) => (
-                      <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-700 font-sans">
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ delay: 0.04 * idx, duration: 0.35 }}
+                        className="flex items-center gap-2.5 text-xs text-slate-700 font-sans"
+                      >
                         <CheckCircle2 size={14} className="text-brand-orange shrink-0 stroke-[2.5]" />
                         <span>{pill}</span>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-orange-200 flex items-center justify-between text-xs font-mono text-slate-600">
+                <div className="mt-8 pt-6 border-t border-orange-200 flex items-center justify-between text-xs font-mono text-slate-600 relative z-10">
                   <span className="font-semibold">ACCREDITED NATIONAL DEGREE</span>
                   <span className="text-brand-orange font-bold">READING FOR DEGREE</span>
                 </div>
-              </div>
+              </SpotlightCard>
             </TiltCard>
-          </div>
+          </RevealBlock>
 
           {/* CARD 2: St. Thomas' Boys' College Matara (Col span 5) */}
-          <div className="lg:col-span-5 edu-card-stagger">
+          <RevealBlock delay={0.14} y={24} className="lg:col-span-5">
             <TiltCard maxTilt={4} className="h-full">
-              <div className="bg-[#FAF8F5] rounded-3xl p-4 sm:p-10 border-2 border-orange-200 hover:border-brand-orange shadow-md hover:shadow-xl transition-all duration-300 card-hover-lift flex flex-col justify-between relative overflow-hidden group h-full">
+              <SpotlightCard className="bg-[#FAF8F5] rounded-3xl p-4 sm:p-10 border-2 border-orange-200 hover:border-brand-orange shadow-md hover:shadow-xl transition-colors duration-300 flex flex-col justify-between relative overflow-hidden h-full">
                 <div className="border-beam-glow" />
-                <div>
+                <div className="relative z-10">
                   <div className="flex items-center justify-between mb-6">
                     <span className="px-3.5 py-1 rounded-full bg-orange-100 text-brand-orange text-[10px] sm:text-xs font-mono font-bold uppercase">
                       Advanced Level Examination
@@ -193,13 +175,13 @@ const EducationSection = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 sm:pt-6 border-t border-orange-200 flex items-center justify-between text-[11px] sm:text-xs font-mono text-slate-600">
+                <div className="pt-4 sm:pt-6 border-t border-orange-200 flex items-center justify-between text-[11px] sm:text-xs font-mono text-slate-600 relative z-10">
                   <span>COLOMBO / MATARA</span>
                   <span className="text-brand-orange font-bold">PHYSICAL SCIENCE</span>
                 </div>
-              </div>
+              </SpotlightCard>
             </TiltCard>
-          </div>
+          </RevealBlock>
 
         </div>
 

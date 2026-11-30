@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Linkedin, Github, FileText, ArrowUp, Copy, Check } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const ContactSection = ({ scrollTo }) => {
   const [copied, setCopied] = useState(false);
@@ -55,14 +56,39 @@ const ContactSection = ({ scrollTo }) => {
               <span>supulanupa@gmail.com</span>
             </a>
 
-            {/* Copy Button */}
-            <button
+            {/* Copy Button with AnimatePresence spring morph */}
+            <motion.button
+              type="button"
               onClick={handleCopyEmail}
-              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.9 }}
+              className="relative w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
               title="Copy Email Address"
             >
-              {copied ? <Check size={18} className="text-emerald-400" /> : <Copy size={16} />}
-            </button>
+              <AnimatePresence mode="wait">
+                {copied ? (
+                  <motion.span
+                    key="check"
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.5, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <Check size={18} className="text-emerald-400" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="copy"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.8, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <Copy size={16} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
 
             {/* Circular Social Buttons */}
             <a
