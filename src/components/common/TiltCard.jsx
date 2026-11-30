@@ -1,11 +1,9 @@
 import React, { useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
 
 const checkIsTouch = () => {
   if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia('(pointer: coarse)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  return window.matchMedia('(pointer: coarse)').matches;
 };
 
 const TiltCard = ({
@@ -17,11 +15,22 @@ const TiltCard = ({
   onClick,
 }) => {
   const cardRef = useRef(null);
-  const [transform, setTransform] = useState('');
-  const [glareStyle, setGlareStyle] = useState({ opacity: 0 });
   const [isTouch] = useState(checkIsTouch);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseMove = (e) => {
+  // Raw motion values updated at 120fps without triggering React state re-renders
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+
+  // Spring physics for butter-smooth damped rotation
+  const springConfig = { stiffness: 260, damping: 24, mass: 0.6 };
+  const rotateX = useSpring(rawRotateX, springConfig);
+  const rotateY = useSpring(rawRotateY, springConfig);
+  const glareBackground = useMotionTemplate`radial-gradient(280px circle at ${glareX}% ${glareY}%, rgba(255, 85, 0, 0.15), transparent 72%)`;
+
+  const handlePointerMove = (e) => {
     if (isTouch || !cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
@@ -31,44 +40,51 @@ const TiltCard = ({
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -maxTilt;
-    const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-    setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`);
-
-    if (glare) {
-      const glareX = (x / rect.width) * 100;
-      const glareY = (y / rect.height) * 100;
-      setGlareStyle({
-        opacity: 1,
-        background: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 85, 0, 0.16), transparent 70%)`,
-      });
-    }
+    rawRotateX.set(((y - centerY) / centerY) * -maxTilt);
+    rawRotateY.set(((x - centerX) / centerX) * maxTilt);
+    glareX.set((x / rect.width) * 100);
+    glareY.set((y / rect.height) * 100);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerEnter = () => {
+    if (!isTouch) setIsHovered(true);
+  };
+
+  const handlePointerLeave = () => {
     if (isTouch) return;
-    setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
-    setGlareStyle({ opacity: 0 });
+    setIsHovered(false);
+    rawRotateX.set(0);
+    rawRotateY.set(0);
   };
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
       onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`relative transition-transform duration-200 ease-out preserve-3d will-change-transform ${className}`}
-      style={{ transform }}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      whileHover={!isTouch ? { scale } : undefined}
+      whileTap={isTouch ? { scale: 0.985 } : undefined}
+      transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+      className={`relative preserve-3d will-change-transform ${className}`}
+      style={{
+        transformPerspective: 1100,
+        rotateX: isTouch ? 0 : rotateX,
+        rotateY: isTouch ? 0 : rotateY,
+      }}
     >
       {children}
       {glare && !isTouch && (
-        <div
+        <motion.div
           className="absolute inset-0 rounded-[inherit] pointer-events-none transition-opacity duration-300 z-20"
-          style={glareStyle}
+          style={{
+            opacity: isHovered ? 1 : 0,
+            background: glareBackground,
+          }}
         />
       )}
-    </div>
+    </motion.div>
   );
 };
 

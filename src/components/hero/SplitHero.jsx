@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ArrowDown, Github, Linkedin, Mail, FileText, Menu } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail, FileText, Menu } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const SplitHero = ({ scrollTo, activeSection = 'home', onOpenMobileMenu }) => {
   // Portrait flip state: 'blazer' (cursor on left) vs 'denim' (cursor on right)
@@ -144,24 +145,34 @@ const SplitHero = ({ scrollTo, activeSection = 'home', onOpenMobileMenu }) => {
       </header>
 
       {/* MAIN TWO-COLUMN SPLIT CONTAINER */}
-      <div className="relative w-full h-full min-h-screen flex flex-col lg:flex-row z-10">
+      <div className="relative w-full h-full min-h-screen flex flex-col lg:flex-row">
 
         {/* ========================================================================= */}
         {/* LEFT COLUMN: BURNT ORANGE CANVAS & LARGE CONDENSED TYPOGRAPHY             */}
         {/* ========================================================================= */}
-        <div className="w-full lg:w-[48%] h-auto lg:h-full flex flex-col justify-center px-6 sm:px-12 lg:pl-16 lg:pr-6 pt-28 pb-16 lg:py-0 z-10 relative">
+        <div className="w-full lg:w-[48%] h-auto lg:h-full flex flex-col justify-center px-6 sm:px-12 lg:pl-16 lg:pr-6 pt-28 pb-16 lg:py-0 z-30 relative lg:pointer-events-none">
 
           {/* Role Category Badge Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-xs sm:text-sm font-sans text-white/90 w-max shadow-sm mb-6 lg:mb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-xs sm:text-sm font-sans text-white/90 w-max shadow-sm mb-6 lg:mb-8"
+          >
             <span>Software Engineer</span>
             <span className="text-orange-400">•</span>
             <span>Cloud</span>
             <span className="text-orange-400">•</span>
             <span>AI Research</span>
-          </div>
+          </motion.div>
 
           {/* Large Condensed Architectural Headline */}
-          <div className="space-y-0 leading-none mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto w-max max-w-full space-y-0 leading-none mb-6"
+          >
             <h1 className="font-display font-bold italic uppercase tracking-tighter text-6xl sm:text-7xl md:text-8xl xl:text-9xl text-white select-none">
               ANUPA
             </h1>
@@ -173,61 +184,79 @@ const SplitHero = ({ scrollTo, activeSection = 'home', onOpenMobileMenu }) => {
             >
               SUPUL
             </h1>
-          </div>
+          </motion.div>
 
           {/* Narrative Subtext */}
-          <p className="font-sans text-base sm:text-lg text-white/90 max-w-md leading-relaxed mb-8 font-light">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto font-sans text-base sm:text-lg text-white/90 max-w-md leading-relaxed mb-8 font-light"
+          >
             Building impactful software, cloud solutions and AI-driven research.
-          </p>
+          </motion.p>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-wrap items-center gap-4">
-            <a
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto flex flex-wrap items-center gap-4 w-max max-w-full"
+          >
+            <motion.a
               href="#projects"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo('projects');
               }}
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white shadow-xl shadow-black/25 hover:bg-orange-50 hover:shadow-orange-500/20 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white shadow-xl shadow-black/25 hover:bg-orange-50 hover:shadow-orange-500/20 transition-colors duration-200"
               style={{ color: '#FF5500' }}
             >
               <span className="font-sans font-extrabold text-base tracking-tight text-brand-orange" style={{ color: '#FF5500' }}>
                 View My Work ↗
               </span>
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo('contact');
               }}
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-white/40 bg-black/30 backdrop-blur-sm text-white font-sans font-semibold text-base hover:bg-white/10 hover:border-white/60 active:scale-[0.98] transition-all duration-200"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-white/40 bg-black/30 backdrop-blur-sm text-white font-sans font-semibold text-base hover:bg-white/10 hover:border-white/60 transition-colors duration-200"
             >
               <span>Get in Touch →</span>
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
 
         {/* ========================================================================= */}
         {/* RIGHT COLUMN: PORCELAIN WHITE CARD PANEL                                  */}
         {/* ========================================================================= */}
-        <div className="w-full lg:w-[52%] h-full min-h-[560px] lg:min-h-screen relative flex flex-col justify-between p-6 sm:p-10 lg:p-14 z-10">
+        <div className="w-full lg:w-[52%] h-full min-h-[560px] lg:min-h-screen relative flex flex-col justify-between p-6 sm:p-10 lg:py-12 lg:pl-14 lg:pr-12">
 
           {/* The White Rounded Inset Card */}
           <div className="absolute inset-0 bg-white rounded-t-[44px] lg:rounded-t-none lg:rounded-tl-[64px] shadow-2xl z-0 overflow-hidden" />
 
-          {/* TOP NAVIGATION BAR (Inside the white panel) */}
-          <nav className="relative z-20 flex items-center justify-between w-full pt-2">
-            {/* Desktop Navigation Links */}
-            <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+          {/* TOP NAVIGATION BAR (Above portrait layer z-20 so every item is clickable & right-cleared on desktop) */}
+          <nav className="relative z-30 flex items-center justify-between w-full pt-2">
+            {/* Desktop Navigation Links — shifted right of portrait head clearance */}
+            <div className="hidden md:flex items-center md:mx-auto lg:mx-0 lg:ml-auto lg:pl-14 xl:pl-24 gap-4 lg:gap-5 xl:gap-7 whitespace-nowrap">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
+                    type="button"
                     onClick={() => scrollTo(item.id)}
-                    className={`relative text-sm font-sans font-semibold transition-colors duration-200 py-1 ${
+                    whileTap={{ scale: 0.94 }}
+                    className={`relative text-xs lg:text-[13px] xl:text-sm font-sans font-semibold transition-colors duration-200 py-1.5 cursor-pointer ${
                       isActive
                         ? 'text-slate-900 font-bold'
                         : 'text-slate-500 hover:text-brand-orange'
@@ -235,25 +264,36 @@ const SplitHero = ({ scrollTo, activeSection = 'home', onOpenMobileMenu }) => {
                   >
                     {item.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-brand-orange rounded-full" />
+                      <motion.span
+                        layoutId="heroNavUnderline"
+                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                        className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-brand-orange rounded-full"
+                      />
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
 
-            {/* Mobile / Compact Menu Trigger Button */}
-            <button
+            {/* Mobile Menu Trigger Button (Hidden on Desktop >= md) */}
+            <motion.button
+              type="button"
               onClick={onOpenMobileMenu}
-              className="ml-auto p-2.5 rounded-full bg-slate-50 border border-slate-200 text-slate-800 hover:bg-slate-100 hover:text-brand-orange shadow-sm transition-all focus:outline-none"
+              whileTap={{ scale: 0.92 }}
+              className="md:hidden ml-auto p-2.5 rounded-full bg-slate-50 border border-slate-200 text-slate-800 hover:bg-slate-100 hover:text-brand-orange shadow-sm transition-all focus:outline-none"
               aria-label="Open Navigation Menu"
             >
               <Menu size={22} />
-            </button>
+            </motion.button>
           </nav>
 
-          {/* REDESIGNED EDITORIAL INFORMATION BLOCK (Upper-middle area of white panel) */}
-          <div className="relative z-20 my-auto pt-10 pb-16 lg:py-4 max-w-md ml-auto mr-8 sm:mr-14 lg:mr-20 text-left">
+          {/* REDESIGNED EDITORIAL INFORMATION BLOCK (Upper-middle area of white panel, cleared from portrait cuff) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-30 my-auto pt-10 pb-16 lg:py-4 max-w-md lg:max-w-[340px] xl:max-w-[365px] ml-auto mr-8 sm:mr-14 lg:mr-14 xl:mr-16 text-left"
+          >
             {/* Eyebrow: AVAILABLE FOR with pulsing orange indicator */}
             <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-brand-orange uppercase mb-3">
               <span>AVAILABLE FOR</span>
@@ -261,7 +301,7 @@ const SplitHero = ({ scrollTo, activeSection = 'home', onOpenMobileMenu }) => {
             </div>
 
             {/* Main Heading: Large, bold, dark-charcoal */}
-            <h2 className="font-sans font-extrabold text-4xl sm:text-5xl xl:text-[54px] text-slate-900 leading-[1.08] tracking-tight mb-4">
+            <h2 className="font-sans font-extrabold text-4xl sm:text-5xl lg:text-[40px] xl:text-[44px] text-slate-900 leading-[1.08] tracking-tight mb-4">
               Software & <br />
               Research Roles
             </h2>
@@ -275,48 +315,57 @@ const SplitHero = ({ scrollTo, activeSection = 'home', onOpenMobileMenu }) => {
                 Computer Science Undergraduate at University of Ruhuna.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* VERTICAL SOCIAL ICONS (Pinned vertically near the right edge of the card) */}
-          <div className="absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-3.5">
+          <div className="absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-3.5">
             {[
               { icon: Github, href: "https://github.com/AnupaSupul", label: "GitHub" },
               { icon: Linkedin, href: "https://linkedin.com/in/anupasupul", label: "LinkedIn" },
               { icon: Mail, href: "mailto:supulanupa@gmail.com", label: "Email" },
               { icon: FileText, href: "/cv/AnupaSupulCV.pdf", label: "Authoritative CV (PDF)" }
             ].map((social, idx) => (
-              <a
+              <motion.a
                 key={idx}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-md shadow-slate-200/80 border border-slate-100 flex items-center justify-center text-slate-700 hover:text-brand-orange hover:border-orange-200 hover:shadow-lg hover:-translate-x-1 transition-all duration-200 group"
+                whileHover={{ x: -4, scale: 1.06 }}
+                whileTap={{ scale: 0.92 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-md shadow-slate-200/80 border border-slate-100 flex items-center justify-center text-slate-700 hover:text-brand-orange hover:border-orange-200 hover:shadow-lg transition-colors duration-200 group"
                 title={social.label}
                 aria-label={social.label}
               >
                 <social.icon size={20} className="group-hover:scale-110 transition-transform" />
-              </a>
+              </motion.a>
             ))}
           </div>
 
           {/* BOTTOM-RIGHT SCROLL-DOWN INDICATOR */}
-          <div
+          <motion.div
             onClick={() => scrollTo('about')}
-            className="absolute bottom-6 sm:bottom-8 right-6 lg:right-10 z-20 flex flex-col items-center cursor-pointer group select-none"
+            whileHover={{ y: 2 }}
+            whileTap={{ scale: 0.93 }}
+            className="absolute bottom-6 sm:bottom-8 right-6 lg:right-10 z-30 flex flex-col items-center cursor-pointer group select-none"
           >
             {/* Thin vertical line leading down */}
             <div className="w-[1.5px] h-8 bg-gradient-to-b from-transparent to-brand-orange/60 mb-2 group-hover:h-10 transition-all duration-300" />
 
             {/* Circular orange button with downward arrow */}
-            <div className="w-12 h-12 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-lg shadow-orange-500/35 group-hover:translate-y-1 transition-all duration-300 group-hover:bg-brand-orange-bright">
+            <motion.div
+              animate={{ y: [0, 3, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-12 h-12 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-lg shadow-orange-500/35 transition-colors duration-300 group-hover:bg-brand-orange-bright"
+            >
               <ArrowDown size={20} className="group-hover:translate-y-0.5 transition-transform" />
-            </div>
+            </motion.div>
 
             {/* Caption */}
             <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-600 mt-1.5 group-hover:text-brand-orange transition-colors">
               Scroll Down
             </span>
-          </div>
+          </motion.div>
 
         </div>
 
