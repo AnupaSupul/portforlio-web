@@ -554,3 +554,153 @@ export const createStageLabelTexture = (title, subtitle = '', isBadge = false) =
   tex.anisotropy = 4;
   return tex;
 };
+
+/**
+ * Generates high-resolution offline-safe specimen banner + macro lesion zoom inset DataURLs
+ * matching Oryza sativa Brown Spot pathology (Helminthosporium oryzae) for Research hero artwork.
+ */
+export const createHeroSpecimenDataUrls = () => {
+  // 1. Wide diagonal blade hero macro banner (960x540)
+  const w = 960;
+  const h = 540;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#0B0706';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle out-of-focus background rice leaves
+  ctx.save();
+  ctx.translate(w * 0.62, h * 0.42);
+  ctx.rotate(-0.42);
+  const bgLeaf = ctx.createLinearGradient(-400, -100, 400, 100);
+  bgLeaf.addColorStop(0, '#1e3009');
+  bgLeaf.addColorStop(0.6, '#365212');
+  bgLeaf.addColorStop(1, '#121d04');
+  ctx.fillStyle = bgLeaf;
+  ctx.beginPath();
+  ctx.ellipse(0, 60, 520, 68, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Prominent foreground infected rice blade sweeping diagonally
+  ctx.save();
+  ctx.translate(w * 0.54, h * 0.52);
+  ctx.rotate(-0.46);
+  ctx.beginPath();
+  ctx.moveTo(-580, 0);
+  ctx.bezierCurveTo(-240, -78, 220, -82, 580, -12);
+  ctx.lineTo(580, 74);
+  ctx.bezierCurveTo(220, 92, -240, 88, -580, 55);
+  ctx.closePath();
+  ctx.clip();
+
+  const mainBlade = ctx.createLinearGradient(0, -85, 0, 85);
+  mainBlade.addColorStop(0, '#5a881d');
+  mainBlade.addColorStop(0.42, '#83ad2d');
+  mainBlade.addColorStop(0.5, '#a8c958'); // central midrib highlight
+  mainBlade.addColorStop(0.58, '#739c25');
+  mainBlade.addColorStop(1, '#395b10');
+  ctx.fillStyle = mainBlade;
+  ctx.fillRect(-600, -110, 1200, 220);
+
+  // Longitudinal veins
+  for (let vy = -72; vy <= 72; vy += 10) {
+    ctx.strokeStyle = Math.abs(vy) < 4 ? 'rgba(225, 244, 175, 0.7)' : 'rgba(30, 52, 8, 0.25)';
+    ctx.lineWidth = Math.abs(vy) < 4 ? 4 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-600, vy);
+    ctx.lineTo(600, vy);
+    ctx.stroke();
+  }
+
+  // Authentic elliptical Brown Spot lesions with yellow halos
+  const spots = [
+    [-260, -28, 32, 16, 0.05],
+    [-145, 24, 38, 19, -0.04],
+    [-40, -18, 44, 22, 0.03],
+    [60, 22, 46, 24, -0.02],
+    [165, -24, 36, 18, 0.06],
+    [280, 12, 40, 20, -0.05],
+    [390, -16, 30, 15, 0.04],
+    [-340, 15, 28, 14, -0.03],
+  ];
+  spots.forEach(([sx, sy, rx, ry, rot]) => {
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(rot);
+    const halo = ctx.createRadialGradient(0, 0, rx * 0.25, 0, 0, rx * 1.45);
+    halo.addColorStop(0, 'rgba(228, 174, 42, 0.9)');
+    halo.addColorStop(0.55, 'rgba(182, 128, 22, 0.45)');
+    halo.addColorStop(1, 'rgba(120, 150, 30, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx * 1.5, ry * 1.45, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const core = ctx.createRadialGradient(0, 0, 2, 0, 0, rx * 0.95);
+    core.addColorStop(0, '#965c3e');
+    core.addColorStop(0.45, '#59200c');
+    core.addColorStop(0.88, '#300e04');
+    core.addColorStop(1, 'rgba(48, 14, 4, 0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+  ctx.restore();
+
+  // Seamless dark fade along left & bottom edges for typography contrast
+  const leftFade = ctx.createLinearGradient(0, 0, w * 0.6, 0);
+  leftFade.addColorStop(0, '#0B0706');
+  leftFade.addColorStop(0.45, 'rgba(11, 7, 6, 0.85)');
+  leftFade.addColorStop(1, 'rgba(11, 7, 6, 0)');
+  ctx.fillStyle = leftFade;
+  ctx.fillRect(0, 0, w, h);
+
+  const botFade = ctx.createLinearGradient(0, h * 0.65, 0, h);
+  botFade.addColorStop(0, 'rgba(11, 7, 6, 0)');
+  botFade.addColorStop(1, '#0B0706');
+  ctx.fillStyle = botFade;
+  ctx.fillRect(0, 0, w, h);
+
+  // 2. Crisp zoomed-in macro lesion inset (256x256)
+  const zc = document.createElement('canvas');
+  zc.width = 256;
+  zc.height = 256;
+  const zCtx = zc.getContext('2d');
+  zCtx.fillStyle = '#6f9624';
+  zCtx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 256; i += 10) {
+    zCtx.strokeStyle = 'rgba(35, 58, 10, 0.28)';
+    zCtx.lineWidth = 2;
+    zCtx.beginPath();
+    zCtx.moveTo(0, i);
+    zCtx.lineTo(256, i);
+    zCtx.stroke();
+  }
+  const zHalo = zCtx.createRadialGradient(128, 128, 18, 128, 128, 118);
+  zHalo.addColorStop(0, 'rgba(232, 180, 48, 0.95)');
+  zHalo.addColorStop(0.6, 'rgba(190, 140, 32, 0.55)');
+  zHalo.addColorStop(1, 'rgba(110, 150, 36, 0)');
+  zCtx.fillStyle = zHalo;
+  zCtx.fillRect(0, 0, 256, 256);
+
+  const zSpot = zCtx.createRadialGradient(128, 128, 6, 128, 128, 76);
+  zSpot.addColorStop(0, '#9d6242');
+  zSpot.addColorStop(0.45, '#59200c');
+  zSpot.addColorStop(0.85, '#2b0b03');
+  zSpot.addColorStop(1, 'rgba(43, 11, 3, 0)');
+  zCtx.fillStyle = zSpot;
+  zCtx.beginPath();
+  zCtx.ellipse(128, 128, 78, 62, -0.25, 0, Math.PI * 2);
+  zCtx.fill();
+
+  return {
+    bannerUrl: c.toDataURL('image/jpeg', 0.9),
+    zoomUrl: zc.toDataURL('image/jpeg', 0.92),
+  };
+};
