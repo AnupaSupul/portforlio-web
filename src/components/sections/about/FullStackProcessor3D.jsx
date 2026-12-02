@@ -142,10 +142,12 @@ const checkWebGLSupport = () => {
   if (typeof window === 'undefined') return false;
   try {
     const canvas = document.createElement('canvas');
-    return !!(
+    const gl =
       window.WebGLRenderingContext &&
-      (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    );
+      (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+    const ok = !!gl;
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return ok;
   } catch {
     return false;
   }

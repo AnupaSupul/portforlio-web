@@ -1,9 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useRef } from 'react';
 import { ArrowRight, ExternalLink, Activity, Database, CheckCircle2, Scan } from 'lucide-react';
 import { motion, useInView, animate } from 'framer-motion';
 import TiltCard from '../common/TiltCard';
 import MagneticButton from '../common/MagneticButton';
 import { RevealBlock, SpotlightCard } from '../common/MotionPrimitives';
+
+const CNNVisualization3D = React.lazy(() => import('./research/CNNVisualization3D'));
 
 const checkReducedMotion = () => {
   if (typeof window === 'undefined') return false;
@@ -75,6 +77,19 @@ const ResearchSection = ({ navigateToResearch }) => {
             </MagneticButton>
           </RevealBlock>
         </div>
+
+        {/* 0. INTERACTIVE 3D CNN PIPELINE SIMULATION (Three.js + R3F + GSAP) */}
+        <RevealBlock delay={0.08} y={24} className="mb-12 sm:mb-14">
+          <Suspense
+            fallback={
+              <div className="w-full h-[460px] rounded-[28px] bg-[#070506] border border-[#FF5500]/40 flex items-center justify-center text-xs font-mono text-orange-200/75">
+                Loading Interactive 3D CNN Pipeline...
+              </div>
+            }
+          >
+            <CNNVisualization3D />
+          </Suspense>
+        </RevealBlock>
 
         {/* 1. SCIENTIFIC SHOWCASE: SPECIMEN ANALYSIS + PROMINENT ORANGE METRICS */}
         <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch mb-14">
