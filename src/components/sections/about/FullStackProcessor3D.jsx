@@ -1,5 +1,5 @@
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import { Layers, Sparkles, Cpu, Database, Cloud, Code, Eye } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -22,7 +22,7 @@ const LAYER_DATA = {
       title: 'Client Interaction Layer',
       techs: ['React.js', 'Next.js', 'Tailwind CSS', 'SPAs'],
       icon: 'window',
-      baseY: 1.76,
+      baseY: 1.84,
       width: 4.05,
       depth: 1.62,
       tiltX: -1.12,
@@ -39,7 +39,7 @@ const LAYER_DATA = {
       title: 'Application & Services Layer',
       techs: ['Node.js', 'Express.js', 'Spring Boot', 'FastAPI'],
       icon: 'layers',
-      baseY: 0.70,
+      baseY: 0.74,
       width: 4.34,
       depth: 1.68,
       tiltX: -1.14,
@@ -63,7 +63,7 @@ const LAYER_DATA = {
         icon: 'cloud',
         techs: ['Docker', 'AWS (EC2, S3)'],
       },
-      baseY: -0.34,
+      baseY: -0.38,
       width: 4.65,
       depth: 1.74,
       tiltX: -1.16,
@@ -82,7 +82,7 @@ const LAYER_DATA = {
       title: 'Domain AI & Research Outputs',
       techs: ['Disease Classification', 'Legal RAG', 'APSURS & RITSCON'],
       icon: 'layers',
-      baseY: 1.76,
+      baseY: 1.84,
       width: 4.05,
       depth: 1.62,
       tiltX: -1.12,
@@ -99,7 +99,7 @@ const LAYER_DATA = {
       title: 'Deep Convolutional & Vector Core',
       techs: ['VGG16 / VGG19', '95.27% Val Acc', 'Dense Embeddings'],
       icon: 'cpu',
-      baseY: 0.70,
+      baseY: 0.74,
       width: 4.34,
       depth: 1.68,
       tiltX: -1.14,
@@ -123,7 +123,7 @@ const LAYER_DATA = {
         icon: 'cloud',
         techs: ['TensorFlow', 'Keras', 'Prep'],
       },
-      baseY: -0.34,
+      baseY: -0.38,
       width: 4.65,
       depth: 1.74,
       tiltX: -1.16,
@@ -348,10 +348,21 @@ const ProcessorSceneContent = ({
   onSelectLayer,
   cpuHovered,
   onCpuHover,
+  isMobile,
   reducedMotion,
 }) => {
   const rigRef = useRef(null);
   const cycleTimeRef = useRef(0);
+  const { size, camera } = useThree();
+  const aspect = size.width / Math.max(1, size.height);
+  const responsiveScale = aspect < 1.0 ? Math.min(0.92, Math.max(0.64, aspect * 0.86)) : 0.92;
+
+  useEffect(() => {
+    const targetZ = aspect < 1.0 ? 7.4 : 6.25;
+    camera.position.set(0, aspect < 1.0 ? 2.25 : 2.08, targetZ);
+    camera.lookAt(0, 0.22, 0);
+    camera.updateProjectionMatrix();
+  }, [aspect, camera]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -422,7 +433,7 @@ const ProcessorSceneContent = ({
         />
       </Environment>
 
-      <group ref={rigRef} position={[0, -0.08, 0]} scale={0.92}>
+      <group ref={rigRef} position={[0, aspect < 1.0 ? 0.04 : -0.1, 0]} scale={responsiveScale}>
         <ProcessorCore
           cycleTimeRef={cycleTimeRef}
           hovered={cpuHovered}
@@ -436,7 +447,7 @@ const ProcessorSceneContent = ({
           reducedMotion={reducedMotion}
         />
 
-        <AmbientSparks count={72} reducedMotion={reducedMotion} />
+        <AmbientSparks count={isMobile ? 34 : 72} reducedMotion={reducedMotion} />
 
         {layers.map((layer) => (
           <ArchitectureLayer
@@ -754,17 +765,17 @@ const FullStackProcessor3D = ({
         </motion.div>
       </div>
 
-      {/* Main Stage: Desktop/Tablet Real 3D WebGL Platters vs Mobile Interactive Glass Stack */}
-      {isMobile || !webglReady ? (
+      {/* Main Stage: Real 3D WebGL Horizontal Platters & Diamond CPU across Desktop and Mobile (optimized per device) */}
+      {!webglReady ? (
         mobileOrFallbackUI
       ) : (
-        <div className="relative flex-1 w-full min-h-[470px] sm:min-h-[510px]">
+        <div className="relative flex-1 w-full min-h-[370px] sm:min-h-[480px] lg:min-h-[510px]">
           <WebGLErrorBoundary fallback={mobileOrFallbackUI} onError={() => setWebglReady(false)}>
             <Suspense fallback={mobileOrFallbackUI}>
               <Canvas
-                dpr={[1, 2]}
+                dpr={isMobile ? [1, 1.5] : [1, 2]}
                 frameloop={isInView ? 'always' : 'demand'}
-                camera={{ position: [0, 2.08, 6.25], fov: 42, near: 0.1, far: 35 }}
+                camera={{ position: [0, isMobile ? 2.25 : 2.08, isMobile ? 7.4 : 6.25], fov: 42, near: 0.1, far: 35 }}
                 gl={{
                   antialias: true,
                   alpha: false,
@@ -785,6 +796,7 @@ const FullStackProcessor3D = ({
                   onSelectLayer={(id) => setSelectedLayerId((prev) => (prev === id ? null : id))}
                   cpuHovered={cpuHovered}
                   onCpuHover={setCpuHovered}
+                  isMobile={isMobile}
                   reducedMotion={reducedMotion}
                 />
               </Canvas>
@@ -843,7 +855,7 @@ const FullStackProcessor3D = ({
                 </span>
               </span>
               <span className="text-[#FF6A00] font-bold shrink-0">
-                {isMobile ? '3D GLASS' : '3D WEBGL CORE'}
+                3D WEBGL CORE
               </span>
             </motion.div>
           )}

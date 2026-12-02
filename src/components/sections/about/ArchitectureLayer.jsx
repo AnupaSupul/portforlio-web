@@ -221,24 +221,24 @@ const createSlabTextures = (config) => {
     eCtx.stroke();
 
     const drawHalf = (block, startX) => {
-      drawLayerIcon(ctx, block.icon, startX + 106, h / 2, false);
-      drawLayerIcon(eCtx, block.icon, startX + 106, h / 2, true);
+      drawLayerIcon(ctx, block.icon, startX + 106, h / 2 + 30, false);
+      drawLayerIcon(eCtx, block.icon, startX + 106, h / 2 + 30, true);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 50px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(block.title, startX + 206, h / 2 - 48, 500);
+      ctx.fillText(block.title, startX + 206, h / 2 - 16, 500);
 
       ctx.fillStyle = '#FED7AA';
       ctx.font = '500 32px "Plus Jakarta Sans", monospace';
-      ctx.fillText(block.techs.join('  •  '), startX + 206, h / 2 + 44, 500);
+      ctx.fillText(block.techs.join('  •  '), startX + 206, h / 2 + 74, 500);
 
       eCtx.fillStyle = '#58240A';
       eCtx.font = '800 50px "Plus Jakarta Sans", system-ui, sans-serif';
       eCtx.textAlign = 'left';
       eCtx.textBaseline = 'middle';
-      eCtx.fillText(block.title, startX + 206, h / 2 - 48, 500);
+      eCtx.fillText(block.title, startX + 206, h / 2 - 16, 500);
     };
 
     drawHalf(leftBlock, 52);
